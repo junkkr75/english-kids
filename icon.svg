@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#101d4e"/>
+<rect x="70" y="150" width="150" height="150" rx="34" fill="#ff5d8f" transform="rotate(-8 145 225)"/>
+<rect x="190" y="110" width="150" height="150" rx="34" fill="#ffc93c" transform="rotate(5 265 185)"/>
+<rect x="300" y="170" width="150" height="150" rx="34" fill="#38b6ff" transform="rotate(-5 375 245)"/>
+<text x="145" y="262" font-family="Arial,sans-serif" font-size="104" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-8 145 225)">A</text>
+<text x="265" y="222" font-family="Arial,sans-serif" font-size="104" font-weight="900" fill="#101d4e" text-anchor="middle" transform="rotate(5 265 185)">B</text>
+<text x="375" y="282" font-family="Arial,sans-serif" font-size="104" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-5 375 245)">C</text>
+<path d="M120 400h272" stroke="#2ee6a8" stroke-width="26" stroke-linecap="round"/>
+</svg>
