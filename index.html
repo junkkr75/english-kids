@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://english-kids-blush.vercel.app/og-image.png">
 <script src="/images.js"></script>
 <script src="/voice-index.js"></script>
+<script src="/voice-index.js"></script>
 <script src="/analytics.js" data-app="english-kids" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <title>English Kids</title>
@@ -1968,7 +1969,7 @@ function voiceCtx(){
 }
 var voicePackPromise=null,voiceBufferOrder=[];
 function loadVoicePack(){
-  /* One 6.3MB fetch for all 853 clips; the service worker caches it,
+  /* One 6.3MB fetch for all 854 clips; the service worker caches it,
      so later visits (and offline play) need no network. */
   if(voicePackPromise)return voicePackPromise;
   if(!voiceCanFetch())return Promise.reject(new Error("no fetch"));

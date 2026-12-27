@@ -1,4 +1,4 @@
-const CACHE='english-kids-pwa-v3';
+const CACHE='english-kids-pwa-v4';
 const SHELL=['/','/index.html','/manifest.webmanifest','/analytics.js','/images.js','/voice-index.js','/compositions.json','/icon.svg','/og-image.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
   await c.addAll(SHELL);
