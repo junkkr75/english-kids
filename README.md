@@ -7,5 +7,8 @@ profiles, review queue so hard words are never lost, and a never-stuck
 design (hints, reveal, tap the answer to continue).
 
 Static site, no build step. Word pictures are inlined in `images.js`
-(resized WebP data URIs) so the whole app ships as text files.
+(resized WebP data URIs). The recorded Giddy voice ships as one
+`voice-pack.mp3` (853 concatenated atomic clips) indexed by
+`voice-index.js`, with `compositions.json` mapping every spoken
+string to a clip sequence; device TTS is the fallback.
 Progress is saved on-device (localStorage) per student.

@@ -21,9 +21,9 @@
 <meta name="twitter:description" content="Playful English lessons for kids ages 4–12, Pre-A1 to B1.">
 <meta name="twitter:image" content="https://english-kids-blush.vercel.app/og-image.png">
 <script src="/images.js"></script>
+<script src="/voice-index.js"></script>
 <script src="/analytics.js" data-app="english-kids" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
-
 <title>English Kids</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -534,7 +534,7 @@ var BALLOON_HEX=["#ff5964","#38b6ff","#ffc93c","#2ee6a8","#ff9f43","#9b6bff","#f
 var LESSONS=[
  {id:"hello",title:"Hello!",icon:"👋",accent:"#ff7eb0",unit:"greeting",unitPlural:"greetings",
   goal:"Say hello, please and thank you",phrase:"{Word}!",teachSay:"{phrase}",
-  point:"Find \u201C{label}\u201D!",game:"Pop \u201C{label}\u201D!",reveal:"It says \u201C{label}\u201D.",
+  point:"Find \u201C{label}\u201D!",game:"Tap \u201C{label}\u201D!",reveal:"It says \u201C{label}\u201D.",
   /* label = what the kid sees AND hears (goodbye / thank you / good
      morning), even though the short word id stays bye/thanks/morning. */
   words:[["hello","👋",{label:"hello",sentence:"Hello! How are you today?"}],
@@ -547,32 +547,32 @@ var LESSONS=[
          ["night","🌙",{label:"good night",phrase:"Good {word}!",sentence:"Good night! Sleep well."}]]},
  {id:"colors",title:"Colors",icon:"🌈",accent:"#ffc93c",unit:"color",unitPlural:"colors",
   goal:"Red, blue, yellow… — It is red.",phrase:"It is {word}!",sentence:"The {thing} is {word}.",
-  teachSay:"{word}. {phrase}",point:"Touch {word}!",game:"Pop {word}!",reveal:"This color is {word}.",readPrompt:"Touch the color!",
+  teachSay:"{word}. {phrase}",point:"Tap {word}!",game:"Tap {word}!",reveal:"This color is {word}.",readPrompt:"Tap the color!",
   words:COLORS.map(function(c){return [c.id,c.obj,{hex:c.hex,thing:c.thing}];})},
  {id:"numbers",title:"Numbers 1–10",icon:"🔢",accent:"#38b6ff",unit:"number",unitPlural:"numbers",
-  goal:"Count one, two, three… all the way to ten!",phrase:"{Word}!",sentence:"I see {num} {apples}.",teachSay:"{word}. {phrase}",point:"Touch number {word}!",game:"Pop number {word}!",reveal:"This is number {word}.",
+  goal:"Count one, two, three… all the way to ten!",phrase:"{Word}!",sentence:"I see {num} {apples}.",teachSay:"{word}. {phrase}",point:"Tap number {word}!",game:"Tap number {word}!",reveal:"This is number {word}.",
   /* 10 words so the title is honest: ages 7+ learn the full 1-10 set in
      Hear (tests sample from it); 4-6 starts with one-six. */
   fullSet:true,
   words:[["one","1"],["two","2"],["three","3"],["four","4"],["five","5"],["six","6"],["seven","7"],["eight","8"],["nine","9"],["ten","10"]]
         .map(function(w,i){return [w[0],w[1],{num:i+1,accept:[String(i+1)]}];})},
  {id:"animals",title:"Animals",icon:"🐻",accent:"#2ee6a8",unit:"animal",unitPlural:"animals",
-  goal:"Cat, dog, frog… — I see a cat.",phrase:"I see a {word}.",sentence:"Look at the {word}! It is cute.",point:"Touch the {word}!",game:"Pop the {word}!",reveal:"This is a {word}.",
+  goal:"Cat, dog, frog… — I see a cat.",phrase:"I see a {word}.",sentence:"Look at the {word}! It is cute.",point:"Tap the {word}!",game:"Tap the {word}!",reveal:"This is a {word}.",
   words:[["cat","🐱"],["dog","🐶"],["frog","🐸"],["bird","🐦"],["fish","🐟"],["lion","🦁"],["bear","🐻"],["duck","🦆"]]},
  {id:"family",title:"My Family",icon:"👨‍👩‍👧",accent:"#ff9f43",unit:"family word",unitPlural:"family words",
   goal:"Mum, dad, sister… — This is my mum.",phrase:"This is my {word}.",sentence:"This is my {word}. I love my {word}.",
-  point:"Touch {word}!",game:"Pop the {word}!",reveal:"This is {word}.",
+  point:"Tap {word}!",game:"Tap the {word}!",reveal:"This is {word}.",
   words:[["mum","👩",{accept:["mom","mommy","mama"]}],["dad","👨",{accept:["daddy","papa"]}],["sister","👧"],["brother","👦"],["baby","👶"],
          ["grandma","👵",{accept:["grandmother","granny"]}],["grandpa","👴",{accept:["grandfather"]}],
-         ["family","👨‍👩‍👧",{point:"Touch the family!",reveal:"This is the family."}]]},
+         ["family","👨‍👩‍👧",{point:"Tap the family!",reveal:"This is the family."}]]},
  {id:"body",title:"My Body",icon:"✋",accent:"#4dd0e1",unit:"body part",unitPlural:"body parts",
   goal:"Nose, hand, foot… — Touch your nose!",phrase:"This is my {word}.",sentence:"My {word} helps me every day.",
-  point:"Touch your {word}!",game:"Pop the {word}!",reveal:"This is your {word}.",
+  point:"Tap your {word}!",game:"Tap the {word}!",reveal:"This is your {word}.",
   words:[["nose","👃"],["eye","👁️",{accept:["eyes"]}],["ear","👂",{accept:["ears"]}],["mouth","👄"],
          ["hand","✋",{accept:["hands"]}],["foot","🦶",{accept:["feet"]}],["head","🧑"],["arm","💪",{accept:["arms"]}]]},
  {id:"food",title:"Food I Like",icon:"🍎",accent:"#ff5964",unit:"food",unitPlural:"foods",
-  goal:"Apple, banana, milk — I like apples.",phrase:"I like {plural}.",point:"Touch the {word}!",
-  game:"Pop the {word}!",reveal:"Yummy! That is the {word}.",
+  goal:"Apple, banana, milk — I like apples.",phrase:"I like {plural}.",point:"Tap the {word}!",
+  game:"Tap the {word}!",reveal:"Yummy! That is the {word}.",
   words:[["apple","🍎",{plural:"apples",sentence:"I like apples because they are yummy."}],
          ["banana","🍌",{plural:"bananas",sentence:"I like bananas because they are yummy."}],
          ["milk","🥛",{sentence:"I like milk because it is yummy."}],
@@ -583,29 +583,29 @@ var LESSONS=[
          ["pizza","🍕",{sentence:"I like pizza because it is yummy."}]]},
  {id:"toys",title:"Toys",icon:"🧸",accent:"#9b6bff",unit:"toy",unitPlural:"toys",
   goal:"Ball, car, teddy… — I have a ball.",phrase:"I have a {word}.",sentence:"I have a {word}. It is my favourite toy.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["ball","⚽"],["car","🚗"],["teddy","🧸",{accept:["bear"]}],["kite","🪁"],["train","🚂"],["boat","⛵"],
          ["bike","🚲",{accept:["bicycle"]}],["doll","🪆"]]},
  {id:"actions",title:"I Can Run!",icon:"🏃",accent:"#2ee6a8",unit:"action",unitPlural:"actions",
-  goal:"Run, jump, swim… — I can jump!",phrase:"I can {word}!",sentence:"I can {word} every day.",point:"Who can {word}?",game:"Who can {word}? Pop it!",reveal:"That is \u201C{word}\u201D.",
+  goal:"Run, jump, swim… — I can jump!",phrase:"I can {word}!",sentence:"I can {word} every day.",point:"Who can {word}?",game:"Who can {word}? Tap it!",reveal:"That is \u201C{word}\u201D.",
   words:[["run","🏃"],["jump","🤸"],["swim","🏊"],["sing","🎤"],["dance","💃"],["read","📖"],["draw","🎨"],["sleep","😴"]]},
  {id:"mythings",title:"My Things",icon:"🎒",accent:"#ffc93c",unit:"thing",unitPlural:"things",
   goal:"Book, pen, bag… — This is my book.",phrase:"This is my {word}.",sentence:"This is my {word}. I use it every day.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["book","📖"],["pen","🖊️"],["bag","🎒"],["hat","🧢"],["shoe","👟",{accept:["shoes"]}],["cup","🥤"],["key","🔑"],
          ["phone","📱",{accept:["telephone"]}]]},
  /* ---- Level 2 (A1.1, syllabus section 8): short phrases, spell <=5 ---- */
  {id:"numbers2",level:2,title:"Numbers 11–20",icon:"🔢",accent:"#38b6ff",unit:"number",unitPlural:"numbers",
   goal:"Eleven, twelve… twenty — How many? There are eleven.",phrase:"How many? There are {word}.",
   sentence:"How many apples are there? There are {word} apples.",teachSay:"{word}. {phrase}",
-  point:"Touch number {word}!",game:"Pop number {word}!",reveal:"This is number {word}.",fullSet:true,
+  point:"Tap number {word}!",game:"Tap number {word}!",reveal:"This is number {word}.",fullSet:true,
   words:[["eleven","11"],["twelve","12"],["thirteen","13"],["fourteen","14"],["fifteen","15"],
          ["sixteen","16"],["seventeen","17"],["eighteen","18"],["nineteen","19"],["twenty","20"]]
         .map(function(w,i){return [w[0],w[1],{num:i+11,accept:[String(i+11)]}];})},
  {id:"clothes",level:2,title:"Clothes",icon:"👕",accent:"#ff7eb0",unit:"clothes word",unitPlural:"clothes words",
   goal:"Shirt, dress, shoes… — I'm wearing a shirt.",phrase:"I'm wearing {a} {word}.",
   sentence:"I'm wearing {a} {word} today. It looks great!",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is {a} {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is {a} {word}.",
   words:[["shirt","👕"],["dress","👗"],["skirt","👗"],["pants","👖",{phrase:"I'm wearing pants.",sentence:"I'm wearing pants today. They look great!",reveal:"Those are pants."}],
          ["socks","🧦",{phrase:"I'm wearing socks.",sentence:"I'm wearing socks today. They look great!",reveal:"Those are socks.",accept:["sock"]}],
          ["shoes","👟",{phrase:"I'm wearing shoes.",sentence:"I'm wearing shoes today. They look great!",reveal:"Those are shoes.",accept:["shoe"]}],
@@ -614,7 +614,7 @@ var LESSONS=[
  {id:"home",level:2,title:"My Home",icon:"🏠",accent:"#ff9f43",unit:"home word",unitPlural:"home words",
   goal:"Kitchen, bedroom, bed… — Where is the cat? In the kitchen.",
   phrase:"Where is the cat? In the {word}.",sentence:"Where is the cat? The cat is in the {word}.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["house","🏠"],["kitchen","🍳"],["bathroom","🛁"],["bedroom","🛏️"],
          ["door","🚪",{phrase:"Where is the cat? By the door.",sentence:"Where is the cat? The cat is by the door."}],
          ["window","🪟",{phrase:"Where is the cat? By the window.",sentence:"Where is the cat? The cat is by the window."}],
@@ -623,19 +623,19 @@ var LESSONS=[
  {id:"weather",level:2,title:"Weather",icon:"☀️",accent:"#ffc93c",unit:"weather word",unitPlural:"weather words",
   goal:"Sunny, rainy, cold… — It's sunny today.",phrase:"It's {word} today.",
   sentence:"It's {word} today. Look outside!",point:"Which picture is {word}?",
-  game:"Pop {word}!",reveal:"It's {word}.",
+  game:"Tap {word}!",reveal:"It's {word}.",
   words:[["sunny","☀️"],["rainy","🌧️"],["snowy","❄️"],["windy","💨"],
          ["cloudy","☁️"],["hot","🥵"],["cold","🥶"],["warm","🌤️"]]},
  {id:"feelings",level:2,title:"Feelings",icon:"😊",accent:"#2ee6a8",unit:"feeling",unitPlural:"feelings",
   goal:"Happy, sad, tired… — I'm happy. Are you happy?",phrase:"I'm {word}.",
   sentence:"I'm {word}. Are you {word} too?",point:"Who is {word}?",
-  game:"Pop {word}!",reveal:"That feeling is {word}.",
+  game:"Tap {word}!",reveal:"That feeling is {word}.",
   words:[["happy","😊"],["sad","😢"],["angry","😠"],["scared","😨"],
          ["tired","😴"],["hungry","🍽️"],["thirsty","🥤"],["sick","🤒"]]},
  {id:"food2",level:2,title:"I Like / I Don't Like",icon:"🍗",accent:"#ff5964",unit:"food",unitPlural:"foods",
   goal:"Chicken, soup, grapes… — I like grapes. I don't like soup.",phrase:"I like {plural}.",
-  sentence:"I like {plural}. Do you like {plural}?",point:"Touch the {word}!",
-  game:"Pop the {word}!",reveal:"Yummy! That is the {word}.",
+  sentence:"I like {plural}. Do you like {plural}?",point:"Tap the {word}!",
+  game:"Tap the {word}!",reveal:"Yummy! That is the {word}.",
   /* Like / don't like alternate through the set, so both patterns are
      heard, said and practised — not just named in the title. */
   words:[["chicken","🍗"],
@@ -648,22 +648,22 @@ var LESSONS=[
  {id:"can",level:2,title:"I Can…!",icon:"💪",accent:"#9b6bff",unit:"action",unitPlural:"actions",
   goal:"Fly, climb, cook… — I can climb! Can you?",phrase:"I can {word}!",
   sentence:"I can {word}. Can you {word} too?",point:"Who can {word}?",
-  game:"Who can {word}? Pop it!",reveal:"That is \u201C{word}\u201D.",
+  game:"Who can {word}? Tap it!",reveal:"That is \u201C{word}\u201D.",
   words:[["fly","🦅"],["climb","🧗"],["cook","👩‍🍳"],["ride","🚲"],
          ["catch","⚾"],["throw","🤾"],["kick","⚽"],["help","🤝"]]},
  {id:"days",level:2,title:"Days of the Week",icon:"📅",accent:"#4dd0e1",unit:"day",unitPlural:"days",
   goal:"Monday, Tuesday… — Today is Monday!",phrase:"Today is {label}.",
   sentence:"Today is {label}. Tomorrow is a new day.",teachSay:"{Label}. {phrase}",
-  point:"Touch {label}!",game:"Pop {label}!",reveal:"That is {label}.",
+  point:"Tap {label}!",game:"Tap {label}!",reveal:"That is {label}.",
   words:[["monday","📅",{label:"Monday",dots:1}],["tuesday","📅",{label:"Tuesday",dots:2}],
          ["wednesday","📅",{label:"Wednesday",dots:3}],["thursday","📅",{label:"Thursday",dots:4}],
          ["friday","📅",{label:"Friday",dots:5}],["saturday","📅",{label:"Saturday",dots:6}],
          ["sunday","📅",{label:"Sunday",dots:7}],
          ["today","⭐",{label:"today",phrase:"Today is a new day!",sentence:"Today is a new day. What day is it today?",
-           point:"Touch today!",reveal:"That is today."}]]},
+           point:"Tap today!",reveal:"That is today."}]]},
  {id:"myday",level:2,title:"My Day",icon:"🌅",accent:"#ff9f43",unit:"day word",unitPlural:"day words",
   goal:"Wake up, brush, study, play — I wake up in the morning.",phrase:"I {word} every day.",
-  teachSay:"{label}. {phrase}",point:"Touch \u201C{label}\u201D!",game:"Pop \u201C{label}\u201D!",
+  teachSay:"{label}. {phrase}",point:"Tap \u201C{label}\u201D!",game:"Tap \u201C{label}\u201D!",
   reveal:"That is \u201C{label}\u201D.",
   words:[["wake","⏰",{label:"wake up",phrase:"I wake up in the morning.",sentence:"I wake up early in the morning every day."}],
          ["wash","🧼",{label:"wash my hands",phrase:"I wash my hands.",sentence:"I wash my hands with soap and water."}],
@@ -675,8 +675,8 @@ var LESSONS=[
          ["play","🧸",{label:"play",phrase:"I play with my friends.",sentence:"I play with my friends after school every day."}]]},
  {id:"seasons",level:2,title:"Seasons & Special Days",icon:"🍂",accent:"#2ee6a8",unit:"season word",unitPlural:"season words",
   goal:"Spring, summer, birthday… — I like summer.",phrase:"I like {word}.",
-  sentence:"I like {word} because it is fun.",point:"Touch {word}!",
-  game:"Pop {word}!",reveal:"That is {word}.",
+  sentence:"I like {word} because it is fun.",point:"Tap {word}!",
+  game:"Tap {word}!",reveal:"That is {word}.",
   words:[["spring","🌸"],["summer","☀️"],["autumn","🍂",{accept:["fall"]}],["winter","❄️"],
          ["birthday","🎂",{phrase:"It's my birthday!",sentence:"It's my birthday today. Let's have a party!"}],
          ["party","🎉",{plural:"parties",phrase:"I like parties.",sentence:"I like parties because they are fun."}],
@@ -687,7 +687,7 @@ var LESSONS=[
     Words with extra.img reuse an earlier picture (one asset file). ---- */
  {id:"jobs",level:3,title:"Jobs",icon:"🩺",accent:"#ff5964",unit:"job",unitPlural:"jobs",
   goal:"Doctor, teacher, farmer… — She is a doctor.",phrase:"This is a {word}.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is a {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is a {word}.",
   words:[["doctor","🩺",{sentence:"She is a doctor. She helps sick people."}],
          ["teacher","👩‍🏫",{sentence:"She is a teacher. She helps kids learn."}],
          ["farmer","👨‍🌾",{sentence:"He is a farmer. He grows food for us."}],
@@ -700,7 +700,7 @@ var LESSONS=[
  {id:"places",level:3,title:"Places in Town",icon:"🏙️",accent:"#38b6ff",unit:"place",unitPlural:"places",
   goal:"Park, shop, beach… — Let's go to the park!",phrase:"Let's go to the {word}.",
   sentence:"Let's go to the {word} today. It will be fun!",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["park","🌳"],["shop","🏪",{accept:["store"]}],["beach","🏖️"],["zoo","🦁"],["farm","🚜"],
          ["library","📚",{sentence:"Let's go to the library today. We can read books."}],
          ["hospital","🏥",{sentence:"Let's go to the hospital. The doctor can help us."}],
@@ -709,14 +709,14 @@ var LESSONS=[
  {id:"transport",level:3,title:"Transport",icon:"🚌",accent:"#ffc93c",unit:"transport word",unitPlural:"transport words",
   goal:"Bus, train, plane… — I go by bus.",phrase:"I go by {word}.",
   sentence:"I go by {word}. It takes me to new places.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["bus","🚌"],["train","🚂",{img:"toys-train"}],
          ["plane","✈️",{accept:["airplane"]}],["boat","⛵",{img:"toys-boat"}],
          ["bike","🚲",{img:"toys-bike",accept:["bicycle"]}],["car","🚗",{img:"toys-car"}],
          ["truck","🚚"],["helicopter","🚁"]]},
  {id:"time",level:3,title:"Telling Time",icon:"🕒",accent:"#9b6bff",unit:"time word",unitPlural:"time words",
   goal:"Clock, early, late… — It is three o'clock.",teachSay:"{label}. {phrase}",
-  point:"Find \u201C{label}\u201D!",game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  point:"Find \u201C{label}\u201D!",game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["clock","🕒",{phrase:"It is three o'clock.",sentence:"Look at the clock. It is three o'clock."}],
          ["early","🌅",{phrase:"I get up early.",sentence:"I get up early in the morning every day."}],
          ["late","⏰",{phrase:"Do not be late!",sentence:"Hurry up! Do not be late for school."}],
@@ -728,7 +728,7 @@ var LESSONS=[
            sentence:"My birthday is in May. We will have a party."}]]},
  {id:"routine",level:3,title:"Every Day",icon:"⏰",accent:"#ff9f43",unit:"day word",unitPlural:"day words",
   goal:"Get up, brush, study… — I get up at seven.",teachSay:"{label}. {phrase}",
-  point:"Find \u201C{label}\u201D!",game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  point:"Find \u201C{label}\u201D!",game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["get","⏰",{label:"get up",img:"myday-wake",phrase:"I get up at seven.",
            sentence:"I get up at seven every morning."}],
          ["wash","🧼",{label:"wash my hands",img:"myday-wash",phrase:"I wash my hands.",
@@ -747,7 +747,7 @@ var LESSONS=[
            sentence:"I go to bed at eight and sleep all night."}]]},
  {id:"heshe",level:3,title:"He Plays, She Reads",icon:"👧",accent:"#ff7eb0",unit:"action",unitPlural:"actions",
   goal:"He plays. She reads. — every day!",phrase:"He {word}s every day.",teachSay:"{word}. {phrase}",
-  game:"Pop \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
+  game:"Tap \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
   words:[["play","🧸",{img:"myday-play",accept:["plays"],point:"Who plays every day?",
            phrase:"He plays every day.",sentence:"He plays with his friends every day."}],
          ["read","📖",{img:"actions-read",accept:["reads"],point:"Who reads every day?",
@@ -766,7 +766,7 @@ var LESSONS=[
            phrase:"She cooks every day.",sentence:"She cooks yummy food every day."}]]},
  {id:"questions",level:3,title:"Ask Questions",icon:"❓",accent:"#4dd0e1",unit:"question",unitPlural:"questions",
   goal:"What? Where? Who? — How old are you?",teachSay:"{label}. {phrase}",
-  point:"Find \u201C{label}\u201D!",game:"Pop \u201C{label}\u201D!",reveal:"That question is \u201C{label}\u201D.",
+  point:"Find \u201C{label}\u201D!",game:"Tap \u201C{label}\u201D!",reveal:"That question is \u201C{label}\u201D.",
   words:[["what","❓",{phrase:"What is it? It is a present.",sentence:"What is it? It is a present for you."}],
          ["where","📍",{phrase:"Where are you? I am in the park.",
            sentence:"Where are you? I am in the park with my friend."}],
@@ -783,7 +783,7 @@ var LESSONS=[
            sentence:"How many apples are there? There are many apples."}]]},
  {id:"describing",level:3,title:"Big & Small",icon:"🐘",accent:"#2ee6a8",unit:"describing word",unitPlural:"describing words",
   goal:"Big, small, long, tall… — The elephant is big.",phrase:"It is {word}.",
-  point:"Which one is {word}?",game:"Pop {word}!",reveal:"It is {word}.",
+  point:"Which one is {word}?",game:"Tap {word}!",reveal:"It is {word}.",
   words:[["big","🐘",{phrase:"The elephant is big.",sentence:"This elephant is big. It can eat a lot."}],
          ["small","🐭",{phrase:"The mouse is small.",sentence:"This mouse is small. It can hide in the grass."}],
          ["long","🐍",{phrase:"The snake is long.",sentence:"This snake is long. Look how long it is!"}],
@@ -794,7 +794,7 @@ var LESSONS=[
          ["new","🚲",{phrase:"The bike is new.",sentence:"This bike is new. I love riding it."}]]},
  {id:"describing2",level:3,title:"Clean & Dirty",icon:"🧼",accent:"#38b6ff",unit:"describing word",unitPlural:"describing words",
   goal:"Old, clean, dirty, funny… — The shirt is clean.",phrase:"It is {word}.",
-  point:"Which one is {word}?",game:"Pop {word}!",reveal:"It is {word}.",
+  point:"Which one is {word}?",game:"Tap {word}!",reveal:"It is {word}.",
   words:[["old","🚲",{phrase:"The bike is old.",sentence:"This bike is old. It cannot go fast now."}],
          ["clean","👕",{phrase:"The shirt is clean.",sentence:"This shirt is clean. It smells nice and fresh."}],
          ["dirty","👕",{phrase:"The shirt is dirty.",sentence:"This shirt is dirty. Please wash it for me."}],
@@ -807,7 +807,7 @@ var LESSONS=[
  {id:"nature",level:3,title:"Nature",icon:"🌳",accent:"#2ee6a8",unit:"nature word",unitPlural:"nature words",
   goal:"Tree, flower, river… — There is a tree. There are flowers.",phrase:"There is a {word}.",
   sentence:"There is a {word} near my home. I can see it.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["tree","🌳"],
          ["flower","🌸",{plural:"flowers",phrase:"There are flowers.",
            sentence:"There are flowers near my home. I can see them."}],
@@ -821,7 +821,7 @@ var LESSONS=[
     (ages 4-9) + sentence (age 10-12). ---- */
  {id:"yesterday",level:4,title:"Yesterday",icon:"📅",accent:"#9b6bff",unit:"past action",unitPlural:"past actions",
   goal:"Played, watched, cooked… — Yesterday I played.",phrase:"Yesterday I {word}.",teachSay:"{word}. {phrase}",
-  point:"Who {word} yesterday?",game:"Pop \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
+  point:"Who {word} yesterday?",game:"Tap \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
   words:[["played","⚽",{img:"myday-play",accept:["play"],phrase:"Yesterday I played football.",
            sentence:"Yesterday I played football with my friends in the park."}],
          ["watched","📺",{img:"myday-watch",accept:["watch"],phrase:"Yesterday I watched TV.",
@@ -841,7 +841,7 @@ var LESSONS=[
            sentence:"Yesterday I was at home. We were happy together."}]]},
  {id:"went",level:4,title:"Went & Saw",icon:"🦁",accent:"#ff9f43",unit:"past action",unitPlural:"past actions",
   goal:"Went, saw, ran… — Yesterday I went to the zoo.",phrase:"Yesterday I {word}.",teachSay:"{word}. {phrase}",
-  point:"Who {word} yesterday?",game:"Pop \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
+  point:"Who {word} yesterday?",game:"Tap \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
   words:[["went","🚶",{accept:["go"],phrase:"Yesterday I went to the zoo.",
            sentence:"Yesterday I went to the zoo and saw a big lion."}],
          ["saw","👀",{accept:["see"],phrase:"Yesterday I saw a lion.",
@@ -860,7 +860,7 @@ var LESSONS=[
            sentence:"Yesterday I slept all night and woke up happy."}]]},
  {id:"ate",level:4,title:"Ate & Sang",icon:"🍕",accent:"#ff5964",unit:"past action",unitPlural:"past actions",
   goal:"Ate, drank, sang… — Yesterday I ate pizza.",phrase:"Yesterday I {word}.",teachSay:"{word}. {phrase}",
-  point:"Who {word} yesterday?",game:"Pop \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
+  point:"Who {word} yesterday?",game:"Tap \u201C{word}\u201D!",reveal:"That is \u201C{word}\u201D.",
   words:[["ate","🍕",{img:"myday-eat",accept:["eat"],phrase:"Yesterday I ate pizza.",
            sentence:"Yesterday I ate pizza with my family at home."}],
          ["drank","🥛",{img:"myday-drink",accept:["drink"],phrase:"Yesterday I drank water.",
@@ -882,7 +882,7 @@ var LESSONS=[
  {id:"tomorrow",level:4,title:"Tomorrow Plans",icon:"🌅",accent:"#38b6ff",unit:"plan",unitPlural:"plans",
   goal:"Tomorrow, travel, picnic… — I am going to swim.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["tomorrow","🌅",{phrase:"Tomorrow I am going to swim.",
            sentence:"Tomorrow I am going to swim in the pool with my friend."}],
          ["visit","👵",{img:"yesterday-visited",phrase:"Tomorrow I am going to visit Grandma.",
@@ -902,7 +902,7 @@ var LESSONS=[
            sentence:"Next week we are going to go on holiday by the sea."}]]},
  {id:"comparing",level:4,title:"Bigger & Faster",icon:"🐴",accent:"#ffc93c",unit:"comparing word",unitPlural:"comparing words",
   goal:"Bigger, smaller, faster… — A horse is bigger than a dog.",
-  point:"Which one is {word}?",game:"Pop {word}!",reveal:"It is {word}.",
+  point:"Which one is {word}?",game:"Tap {word}!",reveal:"It is {word}.",
   words:[["bigger","🐴",{accept:["big"],phrase:"A horse is bigger than a dog.",
            sentence:"A horse is bigger than a dog. The dog is smaller."}],
          ["smaller","🐭",{accept:["small"],phrase:"A mouse is smaller than a cat.",
@@ -921,7 +921,7 @@ var LESSONS=[
            sentence:"The cheetah is the fastest animal here. It is faster than the horse."}]]},
  {id:"wild",level:4,title:"Animal Homes",icon:"🐒",accent:"#2ee6a8",unit:"animal word",unitPlural:"animal words",
   goal:"Monkey, penguin, jungle… — Monkeys live in the jungle.",
-  point:"Touch the {word}!",game:"Pop the {word}!",reveal:"That is the {word}.",
+  point:"Tap the {word}!",game:"Tap the {word}!",reveal:"That is the {word}.",
   words:[["monkey","🐒",{plural:"monkeys",phrase:"A monkey can climb trees.",
            sentence:"A monkey lives in the jungle and climbs tall trees."}],
          ["penguin","🐧",{plural:"penguins",phrase:"A penguin lives on the ice.",
@@ -941,7 +941,7 @@ var LESSONS=[
  {id:"tails",level:4,title:"Tails & Wings",icon:"🪽",accent:"#ff7eb0",unit:"animal word",unitPlural:"animal words",
   goal:"Tail, wings, fur… — A bird has wings.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["tail","🐒",{plural:"tails",phrase:"A monkey has a long tail.",
            sentence:"A monkey has a long tail and uses it in the trees."}],
          ["wing","🪽",{label:"wings",plural:"wings",phrase:"A bird has wings.",
@@ -962,7 +962,7 @@ var LESSONS=[
  {id:"subjects",level:4,title:"School Subjects",icon:"🎒",accent:"#4dd0e1",unit:"subject",unitPlural:"subjects",
   goal:"English, math, science… — I have English on Monday.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["english","🗣️",{label:"English",phrase:"I have English on Monday.",
            sentence:"I have English on Monday. It is interesting and I learn new words."}],
          ["math","🔢",{accept:["maths"],phrase:"I have math on Tuesday.",
@@ -982,7 +982,7 @@ var LESSONS=[
  {id:"hobbies",level:4,title:"Hobbies",icon:"⚽",accent:"#ff9f43",unit:"hobby word",unitPlural:"hobby words",
   goal:"Football, tennis, always… — I always play on Saturday.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["football","⚽",{accept:["soccer"],phrase:"I always play football on Saturday.",
            sentence:"I always play football with my friends on Saturday."}],
          ["basketball","🏀",{phrase:"I often play basketball after school.",
@@ -1002,7 +1002,7 @@ var LESSONS=[
  {id:"restaurant",level:4,title:"At a Restaurant",icon:"🍽️",accent:"#ff5964",unit:"restaurant word",unitPlural:"restaurant words",
   goal:"Menu, waiter, delicious… — Can I have the menu, please?",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["menu","📋",{plural:"menus",phrase:"Can I have the menu, please?",
            sentence:"Can I have the menu, please? I would like pizza."}],
          ["waiter","🤵",{plural:"waiters",phrase:"The waiter is friendly.",
@@ -1027,7 +1027,7 @@ var LESSONS=[
  {id:"health",level:5,title:"I Feel Sick",icon:"🤒",accent:"#ff7eb0",unit:"health word",unitPlural:"health words",
   goal:"Headache, fever, cough… — I have a headache.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["sick","🤒",{img:"feelings-sick",accept:["ill"],phrase:"I feel sick.",sentence:"I feel sick today. I should rest at home."}],
          ["headache","🤕",{plural:"headaches",phrase:"I have a headache.",sentence:"I have a headache. I should drink water and rest."}],
          ["stomachache","🤢",{plural:"stomachaches",accept:["tummy ache"],phrase:"I have a stomachache.",sentence:"I have a stomachache. I shouldn't eat candy."}],
@@ -1039,7 +1039,7 @@ var LESSONS=[
  {id:"should",level:5,title:"You Should Rest",icon:"🩺",accent:"#2ee6a8",unit:"advice word",unitPlural:"advice words",
   goal:"Doctor, medicine, rest… — You should rest.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["doctor","🩺",{img:"jobs-doctor",plural:"doctors",phrase:"You should see a doctor.",sentence:"You should see a doctor when you feel sick."}],
          ["dentist","🦷",{plural:"dentists",phrase:"You should see a dentist.",sentence:"You should see a dentist when your tooth hurts."}],
          ["medicine","💊",{phrase:"You should take medicine.",sentence:"You should take medicine and drink a lot of water."}],
@@ -1051,7 +1051,7 @@ var LESSONS=[
  {id:"shopping",level:5,title:"At the Shop",icon:"🛍️",accent:"#ffc93c",unit:"shopping word",unitPlural:"shopping words",
   goal:"Money, cheap, expensive… — How much is this?",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["money","💵",{phrase:"I have some money.",sentence:"I have some money. I want to buy a toy."}],
          ["price","🏷️",{plural:"prices",phrase:"How much is this? It's ten dollars.",sentence:"How much is this toy car? It's ten dollars."}],
          ["cheap","🪙",{phrase:"This ball is cheap.",sentence:"This ball is cheap. It's only two dollars."}],
@@ -1063,7 +1063,7 @@ var LESSONS=[
  {id:"directions",level:5,title:"Turn Left",icon:"🧭",accent:"#38b6ff",unit:"direction",unitPlural:"directions",
   goal:"Left, right, straight… — Turn left.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["left","⬅️",{phrase:"Turn left.",sentence:"Turn left at the corner and walk to the park."}],
          ["right","➡️",{phrase:"Turn right.",sentence:"Turn right at the corner and walk to the school."}],
          ["straight","⬆️",{phrase:"Go straight.",sentence:"Go straight on this road to the bridge."}],
@@ -1075,7 +1075,7 @@ var LESSONS=[
  {id:"nextto",level:5,title:"Next To",icon:"📍",accent:"#4dd0e1",unit:"position word",unitPlural:"position words",
   goal:"Next to, behind, between… — The park is next to the school.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["next","📍",{label:"next to",accept:["next to"],phrase:"The park is next to the school.",sentence:"The park is next to the school, near my home."}],
          ["behind","🌳",{phrase:"The cat is behind the tree.",sentence:"The cat is behind the tree. Can you see it?"}],
          ["between","📦",{phrase:"The ball is between the boxes.",sentence:"The ball is between the two boxes on the floor."}],
@@ -1087,7 +1087,7 @@ var LESSONS=[
  {id:"rules",level:5,title:"Class Rules",icon:"✋",accent:"#9b6bff",unit:"rule",unitPlural:"rules",
   goal:"Quiet, listen, careful… — You must listen.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["quiet","🤫",{phrase:"You must be quiet.",sentence:"You must be quiet in the library. You mustn't shout."}],
          ["listen","👂",{phrase:"You must listen.",sentence:"You must listen to the teacher in class."}],
          ["wait","✋",{phrase:"You must wait.",sentence:"You must wait in line. You mustn't push your friends."}],
@@ -1099,7 +1099,7 @@ var LESSONS=[
  {id:"forecast",level:5,title:"Dress for the Weather",icon:"☔",accent:"#ff9f43",unit:"weather word",unitPlural:"weather words",
   goal:"Umbrella, boots, scarf… — It's going to rain. Wear your boots.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["umbrella","☔",{plural:"umbrellas",phrase:"It's going to rain. Take an umbrella.",sentence:"It's going to rain today. Take an umbrella and put on your raincoat."}],
          ["raincoat","🧥",{plural:"raincoats",phrase:"Wear your raincoat.",sentence:"Put on your raincoat. It's going to rain."}],
          ["boot","🥾",{label:"boots",plural:"boots",phrase:"Wear your boots.",sentence:"Put on your boots and jump in the puddles."}],
@@ -1111,7 +1111,7 @@ var LESSONS=[
  {id:"chores",level:5,title:"Helping at Home",icon:"🏠",accent:"#2ee6a8",unit:"chore",unitPlural:"chores",
   goal:"Washing, tidying, feeding… — She is washing dishes.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["washing","🍽️",{label:"washing dishes",accept:["wash", "washing the dishes"],phrase:"She is washing dishes.",sentence:"She is washing dishes in the kitchen after dinner."}],
          ["making","🛏️",{label:"making the bed",accept:["make", "making bed"],phrase:"He is making the bed.",sentence:"He is making the bed in his bedroom this morning."}],
          ["tidying","🧸",{label:"tidying up",accept:["tidy"],phrase:"I am tidying up.",sentence:"I am tidying up my room and putting toys in the box."}],
@@ -1123,7 +1123,7 @@ var LESSONS=[
  {id:"now",level:5,title:"Now and Every Day",icon:"⏰",accent:"#38b6ff",unit:"action",unitPlural:"actions",
   goal:"Playing, reading, swimming… — He is playing now.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["playing","⚽",{img:"myday-play",accept:["play"],phrase:"He is playing now.",sentence:"He plays football every day. He is playing now."}],
          ["reading","📖",{img:"actions-read",accept:["read"],phrase:"She is reading now.",sentence:"She reads a book every night. She is reading now."}],
          ["swimming","🏊",{img:"actions-swim",accept:["swim"],phrase:"Look! He is swimming now.",sentence:"He swims every Saturday. Look! He is swimming now."}],
@@ -1135,7 +1135,7 @@ var LESSONS=[
  {id:"celebrate",level:5,title:"Let's Celebrate!",icon:"🎉",accent:"#ff5964",unit:"party word",unitPlural:"party words",
   goal:"Birthday, party, present… — We're having a party on Friday.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["birthday","🎂",{img:"seasons-birthday",plural:"birthdays",phrase:"It's my birthday!",sentence:"It's my birthday today. We're having a party!"}],
          ["party","🎉",{img:"seasons-party",plural:"parties",phrase:"We're having a party on Friday.",sentence:"We're having a party on Friday. Read the invitation, please."}],
          ["cake","🍰",{img:"food-cake",plural:"cakes",phrase:"Would you like some cake?",sentence:"Would you like some birthday cake? It's delicious!"}],
@@ -1152,7 +1152,7 @@ var LESSONS=[
  {id:"think",level:6,title:"I Think It's Fun",icon:"💭",accent:"#9b6bff",unit:"opinion word",unitPlural:"opinion words",
   goal:"Fun, boring, exciting… — I think English is fun because…",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["fun","🎉",{phrase:"I think this game is fun.",sentence:"I think English is fun because we play games and sing songs."}],
          ["boring","🥱",{phrase:"I think this book is boring.",sentence:"I think this book is boring because the story is very slow."}],
          ["exciting","🪁",{phrase:"Flying a kite is exciting.",sentence:"Flying a kite is exciting because it goes high in the wind."}],
@@ -1164,7 +1164,7 @@ var LESSONS=[
  {id:"agree",level:6,title:"I Agree",icon:"🤝",accent:"#2ee6a8",unit:"opinion word",unitPlural:"opinion words",
   goal:"Agree, disagree, because… — I agree with you.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["agree","👍",{img:"yes",phrase:"I agree with you.",sentence:"I agree with you. English is fun because we play games."}],
          ["disagree","🙅",{accept:["don't agree","do not agree"],phrase:"I disagree.",sentence:"I disagree. I think tennis is more fun than football."}],
          ["because","🧥",{phrase:"I wear a coat because it is cold.",sentence:"I wear a coat because it is cold and windy today."}],
@@ -1176,7 +1176,7 @@ var LESSONS=[
  {id:"ever",level:6,title:"Have You Ever...?",icon:"🌍",accent:"#38b6ff",unit:"experience",unitPlural:"experiences",
   goal:"Snow, flown, visited… — Have you ever seen snow?",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["snow","❄️",{phrase:"Have you ever seen snow?",sentence:"Have you ever seen snow? I have seen snow in winter."}],
          ["flown","✈️",{label:"flown in a plane",accept:["fly","flew"],phrase:"Have you ever flown in a plane?",sentence:"Have you ever flown in a plane? I have flown to a new country."}],
          ["visited","👵",{img:"yesterday-visited",accept:["visit"],phrase:"Have you ever visited Grandma?",sentence:"Have you ever visited Grandma? I have visited Grandma many times."}],
@@ -1188,7 +1188,7 @@ var LESSONS=[
  {id:"already",level:6,title:"I Have Just Eaten",icon:"✅",accent:"#ffc93c",unit:"experience",unitPlural:"experiences",
   goal:"Eaten, seen, finished… — I have just eaten lunch.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["eaten","🍽️",{accept:["eat","ate"],phrase:"I have just eaten lunch.",sentence:"I have just eaten lunch, so I am not hungry now."}],
          ["seen","🦁",{label:"seen a lion",accept:["see","saw"],phrase:"I have seen a lion at the zoo.",sentence:"I have seen a lion before. It was big and strong."}],
          ["finished","✔️",{accept:["finish"],phrase:"I have finished my homework.",sentence:"I have finished my homework, so I can play outside now."}],
@@ -1200,7 +1200,7 @@ var LESSONS=[
  {id:"ifwill",level:6,title:"If It Rains",icon:"🌦️",accent:"#4dd0e1",unit:"future word",unitPlural:"future words",
   goal:"Rain, study, practice… — If it rains, we will stay home.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["rain","🌧️",{img:"weather-rainy",accept:["raining","rainy","rains"],phrase:"If it rains, we will stay home.",sentence:"If it rains tomorrow, we will stay home and play a game."}],
          ["study","📚",{img:"myday-study",accept:["studying"],phrase:"If you study, you will learn.",sentence:"If you study English every day, you will learn new words."}],
          ["practice","⚽",{accept:["practise","practicing"],phrase:"If you practice, you will get better.",sentence:"If you practice kicking a ball every week, you will get better and faster."}],
@@ -1212,7 +1212,7 @@ var LESSONS=[
  {id:"tech",level:6,title:"My Tablet",icon:"📱",accent:"#ff9f43",unit:"technology word",unitPlural:"technology words",
   goal:"Tablet, computer, photo… — I use a tablet for homework.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["tablet","📱",{plural:"tablets",phrase:"I use a tablet for homework.",sentence:"I use a tablet for homework. I like this English app."}],
          ["computer","💻",{plural:"computers",phrase:"I use a computer at school.",sentence:"I use a computer at school to learn English on the internet."}],
          ["phone","📞",{img:"mythings-phone",plural:"phones",phrase:"Mum has a phone.",sentence:"Mum has a phone. She sends messages to Grandma."}],
@@ -1224,7 +1224,7 @@ var LESSONS=[
  {id:"recycle",level:6,title:"Help the Earth",icon:"♻️",accent:"#2ee6a8",unit:"earth word",unitPlural:"earth words",
   goal:"Earth, recycle, trash… — We should recycle.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["earth","🌍",{phrase:"We live on Earth.",sentence:"We live on Earth. We should stop pollution and keep it clean."}],
          ["recycle","♻️",{accept:["recycling"],phrase:"We should recycle plastic bottles.",sentence:"We should recycle plastic bottles to help the Earth."}],
          ["trash","🗑️",{accept:["rubbish","garbage"],phrase:"Put trash in the bin.",sentence:"Put trash in the bin. Don't throw it in the park."}],
@@ -1236,7 +1236,7 @@ var LESSONS=[
  {id:"sports",level:6,title:"Our Team",icon:"🏆",accent:"#ff5964",unit:"sport word",unitPlural:"sport words",
   goal:"Team, player, goal… — Our team practiced, so we won.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["team","👥",{plural:"teams",phrase:"Our team is strong.",sentence:"Our team practiced every week, so we won the game."}],
          ["player","🏃",{plural:"players",phrase:"He is a good player.",sentence:"He is a good player because he practices and helps his team."}],
          ["goal","🥅",{plural:"goals",accept:["score","scored"],phrase:"He scored a goal!",sentence:"He scored a goal, so our team won the game."}],
@@ -1248,7 +1248,7 @@ var LESSONS=[
  {id:"friends",level:6,title:"Good Friends",icon:"💛",accent:"#ff7eb0",unit:"friendship word",unitPlural:"friendship words",
   goal:"Kind, friendly, helpful… — A good friend is kind.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["kind","💛",{phrase:"A good friend is kind.",sentence:"A good friend is kind. When I feel sad, she talks to me."}],
          ["friendly","👋",{phrase:"He is friendly.",sentence:"He is friendly. He says hello to new children and plays with them."}],
          ["helpful","🤲",{phrase:"She is helpful.",sentence:"She is helpful. She helps me with my homework when it is difficult."}],
@@ -1260,7 +1260,7 @@ var LESSONS=[
  {id:"travel",level:6,title:"Let's Travel",icon:"✈️",accent:"#38b6ff",unit:"travel word",unitPlural:"travel words",
   goal:"Suitcase, passport, airport… — I want to visit a new country.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["suitcase","🧳",{plural:"suitcases",phrase:"Pack your suitcase.",sentence:"Pack your suitcase. We are going to travel tomorrow."}],
          ["passport","🛂",{plural:"passports",phrase:"Take your passport.",sentence:"Take your passport. You need it at the airport."}],
          ["airport","🛫",{plural:"airports",phrase:"We are at the airport.",sentence:"We are at the airport. Our plane leaves in the morning."}],
@@ -1277,7 +1277,7 @@ var LESSONS=[
  {id:"story",level:7,title:"One Day...",icon:"📖",accent:"#ff9f43",unit:"story word",unitPlural:"story words",
   goal:"Character, forest, suddenly… — One day, a fox walked in the forest.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["character","🦊",{plural:"characters",phrase:"The character is a brave fox.",sentence:"The main character is a brave fox with an orange scarf."}],
          ["forest","🌲",{img:"nature-forest",plural:"forests",phrase:"One day, a fox walked in the forest.",sentence:"One day, a brave fox walked through the green forest to visit his friend."}],
          ["river","🏞️",{img:"nature-river",plural:"rivers",phrase:"There was a river in the forest.",sentence:"There was a wide river in the forest, and the bridge was broken."}],
@@ -1289,7 +1289,7 @@ var LESSONS=[
  {id:"finally",level:7,title:"Then... Finally!",icon:"🏁",accent:"#2ee6a8",unit:"story word",unitPlural:"story words",
   goal:"Bridge, friend, happy… — Finally, he was home!",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["bridge","🌉",{img:"directions-bridge",plural:"bridges",phrase:"He crossed the bridge.",sentence:"He crossed the bridge slowly with his rabbit friend."}],
          ["home","🏠",{img:"home-house",plural:"homes",phrase:"Finally, he went home.",sentence:"Finally, after a long day, he went home and ate dinner."}],
          ["friend","🤝",{img:"friends-kind",plural:"friends",phrase:"His friend helped him.",sentence:"His rabbit friend helped him cross the river safely."}],
@@ -1301,7 +1301,7 @@ var LESSONS=[
  {id:"prefer",level:7,title:"I Prefer Summer",icon:"☀️",accent:"#ffc93c",unit:"choice word",unitPlural:"choice words",
   goal:"Summer, winter, reading… — I prefer summer because I can swim.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["summer","☀️",{img:"seasons-summer",phrase:"I prefer summer because I can swim.",sentence:"I prefer summer because I can swim in the sea and play outside."}],
          ["winter","❄️",{img:"seasons-winter",phrase:"Winter is colder than summer.",sentence:"My sister prefers winter because she likes snow, but I prefer summer."}],
          ["reading","📚",{img:"actions-read",accept:["read","reading a book"],phrase:"Reading is more interesting than watching TV.",sentence:"Reading a story is more interesting than watching TV because I imagine the characters."}],
@@ -1313,7 +1313,7 @@ var LESSONS=[
  {id:"haveto",level:7,title:"I Have To Study",icon:"🎒",accent:"#38b6ff",unit:"obligation word",unitPlural:"obligation words",
   goal:"Study, homework, early… — I have to study today.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["study","📚",{img:"myday-study",accept:["studying"],phrase:"I have to study today.",sentence:"I have to study English today because I have an exam tomorrow."}],
          ["homework","✏️",{phrase:"I have to do my homework.",sentence:"I have to do my homework before I play with my friends."}],
          ["early","🌅",{img:"time-early",phrase:"I have to get up early.",sentence:"On school days I have to get up early, but on Saturday I don't have to."}],
@@ -1325,7 +1325,7 @@ var LESSONS=[
  {id:"advice",level:7,title:"Good Advice",icon:"💡",accent:"#ff7eb0",unit:"advice word",unitPlural:"advice words",
   goal:"Exam, worried, prepare… — You should sleep well.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["exam","📝",{plural:"exams",accept:["test"],phrase:"I have an exam tomorrow.",sentence:"I have an English exam tomorrow, so I should prepare tonight."}],
          ["worried","😟",{accept:["worry"],phrase:"I am worried about the exam.",sentence:"I am worried about the exam because I want to do well."}],
          ["prepare","🎒",{accept:["preparing","get ready"],phrase:"I prepare my bag for school.",sentence:"I prepare my bag and my books the night before the exam."}],
@@ -1337,7 +1337,7 @@ var LESSONS=[
  {id:"future",level:7,title:"When I Grow Up",icon:"🚀",accent:"#9b6bff",unit:"future word",unitPlural:"future words",
   goal:"Scientist, engineer, writer… — When I grow up, I want to be a scientist.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["scientist","🔬",{plural:"scientists",phrase:"When I grow up, I want to be a scientist.",sentence:"When I grow up, I want to be a scientist and discover new things about animals."}],
          ["engineer","👷",{plural:"engineers",phrase:"An engineer builds bridges.",sentence:"An engineer builds bridges and machines. I will study math to learn this skill."}],
          ["writer","✍️",{plural:"writers",phrase:"A writer writes stories.",sentence:"A writer writes stories for children. I will read and write every day."}],
@@ -1349,7 +1349,7 @@ var LESSONS=[
  {id:"news",level:7,title:"Big News",icon:"🌍",accent:"#4dd0e1",unit:"news word",unitPlural:"news words",
   goal:"Space, planet, ocean… — Scientists discovered a new planet.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["space","🚀",{phrase:"Scientists found a new planet in space.",sentence:"Scientists found a new planet in space, far from Earth."}],
          ["planet","🪐",{plural:"planets",phrase:"It is a new planet.",sentence:"It is a new planet with rings, and scientists want to learn more about it."}],
          ["ocean","🌊",{img:"wild-ocean",plural:"oceans",accept:["sea"],phrase:"People are cleaning the ocean.",sentence:"People are cleaning the ocean to help fish and turtles."}],
@@ -1361,7 +1361,7 @@ var LESSONS=[
  {id:"invent",level:7,title:"Made Of Wood",icon:"🔧",accent:"#ff5964",unit:"invention word",unitPlural:"invention words",
   goal:"Machine, wheel, light… — It is made of wood.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["machine","🤖",{plural:"machines",phrase:"We use this machine to clean.",sentence:"We use this machine to clean the floor. It is made of metal."}],
          ["wheel","🛞",{plural:"wheels",phrase:"We use wheels to move.",sentence:"A cart has big wheels. We use wheels to move heavy things."}],
          ["light","💡",{plural:"lights",phrase:"A light helps us see at night.",sentence:"We use a light to see at night. It uses electricity."}],
@@ -1373,7 +1373,7 @@ var LESSONS=[
  {id:"debate",level:7,title:"In My Opinion",icon:"🗣️",accent:"#2ee6a8",unit:"debate word",unitPlural:"debate words",
   goal:"Example, first, second… — In my opinion, sport is healthy.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["example","⚽",{label:"for example",plural:"examples",accept:["for example","example"],phrase:"For example, football is fun.",sentence:"For example, football is fun because you play with a team."}],
          ["first","☝️",{accept:["firstly"],phrase:"First, sport is healthy.",sentence:"First, sport is healthy because it makes your body strong."}],
          ["second","✌️",{accept:["secondly"],phrase:"Second, sport is fun with friends.",sentence:"Second, sport is fun with friends. Finally, it helps you sleep well."}],
@@ -1385,7 +1385,7 @@ var LESSONS=[
  {id:"project",level:7,title:"My World Project",icon:"🎤",accent:"#ffc93c",unit:"project word",unitPlural:"project words",
   goal:"Family, hobby, poster… — Today I will talk about my world.",
   teachSay:"{label}. {phrase}",point:"Find \u201C{label}\u201D!",
-  game:"Pop \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
+  game:"Tap \u201C{label}\u201D!",reveal:"That is \u201C{label}\u201D.",
   words:[["family","👨‍👩‍👧",{img:"family-family",plural:"families",phrase:"Today I will talk about my family.",sentence:"Today I will talk about my world: my family, my hobbies, and my dream."}],
          ["hobby","⚽",{plural:"hobbies",phrase:"My hobby is football.",sentence:"My hobby is football. Last week, I played with my friends and we won."}],
          ["photo","📷",{img:"tech-photo",plural:"photos",phrase:"This is a photo of my family.",sentence:"This is a photo of my family at the beach last summer."}],
@@ -1441,7 +1441,7 @@ function pointPromptFor(w,hl){
 }
 function gamePromptFor(w,hl){
   var def=LESSON_BY_ID[w.lessonId];
-  return fillTpl(def.game||"Pop the {word} picture!",w,!!hl);
+  return fillTpl(def.game||"Tap the {word} picture!",w,!!hl);
 }
 function revealFor(w){
   var def=LESSON_BY_ID[w.lessonId];
@@ -1743,6 +1743,178 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
    The old code took the FIRST English voice listed, which on many phones
    (especially non-English system language) is a robotic compact voice. */
 var voice=null,englishVoices=[],speakToken=0,currentUtterance=null,spellSpeakSeq=0;
+/* Atomic recorded voice (Giddy Confetti): /compositions.json maps
+   every canonical spoken string to a sequence of atomic clip ids;
+   the clips ship as one /voice-pack.mp3 (concatenated MP3s) indexed
+   by /voice-index.js (id -> [offset, length]) and are decoded from
+   pack slices. Deprecated age 10-12 variants map to the one
+   young model phrase spoken at every age (display text is unchanged).
+   Dynamic slots (kid name, score, sort categories) compose from
+   segments, with device TTS only for the unknown slot; wholly unknown
+   text falls back to device TTS. */
+var voiceMap=null,voiceMapPromise=null,voiceNorm=null,voiceDepNorm=null,voiceIdSet=null;
+var voiceSources=[],clipAudio=null,voiceBufferCache={};
+var VOICE_GAP=.045; /* tiny natural gap between atomics, seconds */
+var VOICE_WARM=["great-job","well-done","super","amazing","wonderful","you-did-it",
+ "yes-that-s-right","try-again","caught-it","pop","frame-tap-it","frame-hi",
+ "tap-a-picture-to-hear-its-word","lesson-complete","letters-complete"];
+/* Spoken forms the app still produces whose canonical recording uses the
+   fixed wording / letter examples from the voice table. Display text is
+   left as-is; only the spoken form is mapped. */
+var VOICE_ALIASES={
+ "Tap a picture. Listen!":"Tap a picture to hear its word",
+ "G says guh. Bag! G is at the end of bag.":"G says guh. Gate!",
+ "Trace it with your finger! G says guh. Bag! G is at the end of bag.":
+  "Trace it with your finger! G says guh. Gate!",
+ "G says guh. Bag! G is at the end of bag. Tap it!":"G says guh. Gate! Tap it!",
+ "I says ih, like in fish!":"I says ih. It!",
+ "Trace it with your finger! I says ih, like in fish!":
+  "Trace it with your finger! I says ih. It!",
+ "I says ih, like in fish! Tap it!":"I says ih. It! Tap it!",
+ "U says uh, like in cup!":"U says uh. Umbrella!",
+ "Trace it with your finger! U says uh, like in cup!":
+  "Trace it with your finger! U says uh. Umbrella!",
+ "U says uh, like in cup! Tap it!":"U says uh. Umbrella! Tap it!",
+ "V says vvv, like in seven!":"V says vvv. Vet!",
+ "Trace it with your finger! V says vvv, like in seven!":
+  "Trace it with your finger! V says vvv. Vet!",
+ "V says vvv, like in seven! Tap it!":"V says vvv. Vet! Tap it!",
+ "W says wuh, like in swim!":"W says wuh. Water!",
+ "Trace it with your finger! W says wuh, like in swim!":
+  "Trace it with your finger! W says wuh. Water!",
+ "W says wuh, like in swim! Tap it!":"W says wuh. Water! Tap it!"};
+var VOICE_LETTER_FIX={G:"G says guh. Gate!",I:"I says ih. It!",
+ U:"U says uh. Umbrella!",V:"V says vvv. Vet!",W:"W says wuh. Water!"};
+function voiceNormText(text){
+  return String(text).toLowerCase().replace(/[^a-z0-9]+/g," ")
+    .replace(/^\s+|\s+$/g,"");
+}
+function voiceCanFetch(){
+  /* Guarded for the node QA harness: no location/fetch there, so the
+     recorded voice simply stays unloaded and TTS fallback applies. */
+  return typeof fetch==="function"&&typeof location!=="undefined"&&
+    /^(https?|file):$/.test(location.protocol||"");
+}
+function loadVoiceMap(){
+  if(voiceMapPromise)return voiceMapPromise;
+  if(!voiceCanFetch()){voiceMapPromise=Promise.resolve(null);return voiceMapPromise;}
+  voiceMapPromise=fetch("/compositions.json").then(function(r){
+    if(!r.ok)throw new Error("compositions "+r.status);
+    return r.json();
+  }).then(function(data){
+    voiceMap=data;voiceNorm={};voiceDepNorm={};voiceIdSet={};
+    var can=data.canonical_spoken||{},dep=data.deprecated_age_variants||{},k,n,i;
+    for(k in can){
+      n=voiceNormText(k);
+      if(!(n in voiceNorm))voiceNorm[n]=can[k];
+      for(i=0;i<can[k].length;i++)voiceIdSet[can[k][i]]=true;
+    }
+    for(k in dep){
+      if(can[dep[k]])voiceDepNorm[voiceNormText(k)]=can[dep[k]];
+    }
+    /* Dynamic-template atomics that no canonical string uses, plus
+       every clip in the pack index. */
+    ["frame-hi","frame-you-got","frame-points"].forEach(function(id){
+      voiceIdSet[id]=true;
+    });
+    if(window.VOICE_INDEX)for(k in window.VOICE_INDEX)voiceIdSet[k]=true;
+    return data;
+  }).catch(function(){voiceMapPromise=null;return null;});
+  return voiceMapPromise;
+}
+/* Tile a dynamic slot (sort word/category) from atomic ids: the word
+   clip itself, else its segment/frame form. Null when any token is
+   unknown, so the caller can TTS just that slot. */
+function tileVoiceTokens(text){
+  var toks=voiceNormText(text).split(" "),out=[],i,cands,j,found;
+  if(!toks.length||!toks[0])return null;
+  for(i=0;i<toks.length;i++){
+    cands=[toks[i],"seg-"+toks[i],"frame-"+toks[i]];found=null;
+    for(j=0;j<cands.length;j++)if(voiceIdSet[cands[j]]){found=cands[j];break;}
+    if(!found)return null;
+    out.push(found);
+  }
+  return out;
+}
+function resolveVoiceSeq(text,depth){
+  /* Returns a sequence of clip ids (strings) and TTS slots ({tts}),
+     or null when the text is unknown and device TTS should read it. */
+  if(!voiceMap)return null;
+  depth=depth||0;
+  var t=String(text).replace(/\s+/g," ").trim();
+  if(VOICE_ALIASES[t])t=VOICE_ALIASES[t];
+  var can=voiceMap.canonical_spoken||{},dep=voiceMap.deprecated_age_variants||{};
+  if(can[t])return can[t].slice();
+  if(dep[t]&&can[dep[t]])return can[dep[t]].slice();
+  var n=voiceNormText(t);
+  if(voiceNorm[n])return voiceNorm[n].slice();
+  if(voiceDepNorm[n])return voiceDepNorm[n].slice();
+  var m;
+  /* Dynamic: Hi {name}! — frame clip + TTS name only. */
+  m=t.match(/^Hi (.+)!$/);
+  if(m)return ["frame-hi",{tts:m[1]}];
+  /* Dynamic: game score — number-word clip when one exists (1-20),
+     TTS for the number slot otherwise. */
+  m=t.match(/^Great playing! You got (\d+) points!$/);
+  if(m){
+    var words=["zero","one","two","three","four","five","six","seven","eight",
+      "nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
+      "seventeen","eighteen","nineteen","twenty"];
+    var num=+m[1],slot=(words[num]&&voiceIdSet[words[num]])?words[num]:{tts:m[1]};
+    return ["great-practicing","frame-you-got",slot,"frame-points"];
+  }
+  /* Dynamic: sort prompt — word/category clips around the goes-with
+     segment; "or" has no atomic clip, so TTS reads just that slot. */
+  m=t.match(/^Where does the (.+) go\? (.+) or (.+)\?$/);
+  if(m){
+    var wordSeq=resolveVoiceSeq(m[1],depth+1)||tileVoiceTokens(m[1])||[{tts:m[1]}];
+    var catA=tileVoiceTokens(m[2])||resolveVoiceSeq(m[2],depth+1)||[{tts:m[2]}];
+    var catB=tileVoiceTokens(m[3])||resolveVoiceSeq(m[3],depth+1)||[{tts:m[3]}];
+    return ["seg-the"].concat(wordSeq,["seg-goes-with"],catA,[{tts:"or"}],catB);
+  }
+  /* Letter point prompt: canonical form is the letter-sound base
+     (fixed examples for G/I/U/V/W) plus the Tap-it frame. */
+  m=t.match(/^([A-Z]) says [a-z]+\. Tap it!$/);
+  if(m&&typeof LETTER_INDEX!=="undefined"){
+    var L=LETTER_INDEX["letters:"+m[1].toLowerCase()];
+    if(L){
+      var base=resolveVoiceSeq(VOICE_LETTER_FIX[m[1]]||letterSay(L),depth+1);
+      if(base)return base.concat(["frame-tap-it"]);
+    }
+  }
+  /* Spelling text: word + letter clips + word again. */
+  m=t.match(/^([A-Za-z]+)\. ((?:[A-Za-z], )*[A-Za-z])\. ([A-Za-z]+)\.$/);
+  if(m&&m[1].toLowerCase()===m[3].toLowerCase()){
+    var wSeq=resolveVoiceSeq(m[1],depth+1);
+    var letters=m[2].split(", ").map(function(ch){return ch.toLowerCase();});
+    if(wSeq&&letters.every(function(id){return voiceIdSet[id];}))
+      return wSeq.concat(letters,wSeq);
+  }
+  if(depth>=3)return null;
+  /* Compositional: split at sentence boundaries. A deprecated suffix
+     (teach text at age 10-12: word + old sentence) maps to the young
+     model phrase first, before any general split. */
+  var bounds=[],re=/[.!?]\s+/g,bm;
+  while((bm=re.exec(t))!==null)bounds.push(bm.index+bm[0].length);
+  var i,prefix,suffix,preSeq,sufSeq;
+  for(i=0;i<bounds.length;i++){
+    suffix=t.slice(bounds[i]);
+    sufSeq=(dep[suffix]&&can[dep[suffix]])?can[dep[suffix]]
+      :voiceDepNorm[voiceNormText(suffix)];
+    if(sufSeq){
+      preSeq=resolveVoiceSeq(t.slice(0,bounds[i]).trim(),depth+1);
+      if(preSeq)return preSeq.concat(sufSeq);
+    }
+  }
+  for(i=0;i<bounds.length;i++){
+    prefix=t.slice(0,bounds[i]).trim();suffix=t.slice(bounds[i]);
+    preSeq=resolveVoiceSeq(prefix,depth+1);
+    if(!preSeq)continue;
+    sufSeq=resolveVoiceSeq(suffix,depth+1);
+    if(sufSeq)return preSeq.concat(sufSeq);
+  }
+  return null;
+}
 var GOOD_VOICES=["google us english","google uk english female","microsoft aria","microsoft jenny",
  "microsoft ava","microsoft emma","microsoft sonia","microsoft libby","microsoft michelle",
  "samantha","karen","moira","tessa","fiona","serena","allison","susan","zira","catherine",
@@ -1777,11 +1949,198 @@ if("speechSynthesis" in window){
   /* Some Android browsers only populate voices after a delay / first gesture. */
   setTimeout(loadVoice,400);setTimeout(loadVoice,1500);
 }
+function stopVoiceSeq(){
+  voiceSources.forEach(function(s){
+    try{s.onended=null;s.stop();}catch(e){}
+  });
+  voiceSources=[];
+  if(clipAudio){
+    try{clipAudio.pause();}catch(e){}
+    clipAudio=null;
+  }
+}
+function voiceCtx(){
+  if(typeof window==="undefined")return null;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  if(!actx)actx=new AC();
+  return actx;
+}
+var voicePackPromise=null,voiceBufferOrder=[];
+function loadVoicePack(){
+  /* One 6.3MB fetch for all 853 clips; the service worker caches it,
+     so later visits (and offline play) need no network. */
+  if(voicePackPromise)return voicePackPromise;
+  if(!voiceCanFetch())return Promise.reject(new Error("no fetch"));
+  voicePackPromise=fetch("/voice-pack.mp3").then(function(r){
+    if(!r.ok)throw new Error("voice pack "+r.status);
+    return r.arrayBuffer();
+  });
+  voicePackPromise.catch(function(){voicePackPromise=null;});
+  return voicePackPromise;
+}
+function voiceClipBytes(id){
+  var at=window.VOICE_INDEX&&window.VOICE_INDEX[id];
+  if(!at)return Promise.reject(new Error("unknown clip "+id));
+  return loadVoicePack().then(function(pack){
+    return pack.slice(at[0],at[0]+at[1]);
+  });
+}
+function loadVoiceBuffer(id){
+  if(voiceBufferCache[id])return voiceBufferCache[id];
+  var ctx=voiceCtx();
+  if(!ctx||!voiceCanFetch())return Promise.reject(new Error("no webaudio"));
+  var p=voiceClipBytes(id).then(function(ab){
+    return new Promise(function(res,rej){
+      var pr;
+      try{pr=ctx.decodeAudioData(ab,res,rej);}catch(e){rej(e);return;}
+      if(pr&&pr.catch)pr.catch(rej);
+    });
+  });
+  voiceBufferCache[id]=p;
+  voiceBufferOrder.push(id);
+  while(voiceBufferOrder.length>120){
+    delete voiceBufferCache[voiceBufferOrder.shift()];
+  }
+  p.catch(function(){delete voiceBufferCache[id];});
+  return p;
+}
+function warmVoiceIds(ids){
+  if(!voiceCanFetch())return;
+  ids.forEach(function(id){
+    loadVoiceBuffer(id).catch(function(){});
+  });
+}
+function warmVoiceText(text){
+  loadVoiceMap().then(function(){
+    var seq=resolveVoiceSeq(text,0);
+    if(seq)warmVoiceIds(seq.filter(function(x){return typeof x==="string";}));
+  });
+}
+/* Play one run of consecutive clips gaplessly: buffers are fetched and
+   decoded in parallel (the next clip is always preloaded), then
+   scheduled back-to-back with a tiny natural gap. done(true) on clean
+   finish, done(false) when the run could not play at all. */
+function playClipRun(ids,rate,token,done){
+  var finished=false;
+  function finishRun(ok){
+    if(finished)return;finished=true;done(ok);
+  }
+  var ctx=voiceCtx();
+  if(!ctx||!voiceCanFetch())return playClipRunHTML(ids,rate,token,finishRun);
+  function start(){
+    if(token!==speakToken)return;
+    Promise.all(ids.map(loadVoiceBuffer)).then(function(buffers){
+      if(token!==speakToken)return;
+      var factor=(rate&&rate<1)?rate:1;
+      var when=ctx.currentTime+.03,total=0;
+      buffers.forEach(function(buf,i){
+        var src=ctx.createBufferSource();
+        src.buffer=buf;src.playbackRate.value=factor;
+        src.connect(ctx.destination);
+        if(i===buffers.length-1)src.onended=function(){
+          voiceSources=voiceSources.filter(function(s){return s!==src;});
+          if(token===speakToken)finishRun(true);
+        };
+        voiceSources.push(src);
+        src.start(when);
+        var dur=buf.duration/factor;
+        total+=dur+VOICE_GAP;
+        when+=dur+VOICE_GAP;
+      });
+      /* A stalled source must never hang the mic turn-on or the
+         spelling sequence. */
+      setTimeout(function(){
+        if(token===speakToken)finishRun(true);
+      },total*1000+2500);
+    }).catch(function(){
+      if(token===speakToken)finishRun(false);
+    });
+  }
+  if(ctx.state==="suspended"){
+    var resumed=false;
+    var go=function(){
+      if(resumed)return;resumed=true;
+      if(token!==speakToken)return;
+      if(ctx.state==="suspended")playClipRunHTML(ids,rate,token,finishRun);
+      else start();
+    };
+    try{
+      var rp=ctx.resume();
+      if(rp&&rp.then)rp.then(go,go);else setTimeout(go,60);
+    }catch(e){go();}
+    setTimeout(go,300);
+  }else start();
+}
+/* Fallback when WebAudio is unavailable or still locked: chain plain
+   audio elements with the same tiny gap. */
+function playClipRunHTML(ids,rate,token,done){
+  if(typeof Audio==="undefined"){done(false);return;}
+  var i=0;
+  function next(){
+    if(token!==speakToken)return;
+    if(i>=ids.length){done(true);return;}
+    var a;
+    try{a=new Audio();}
+    catch(e){done(false);return;}
+    clipAudio=a;a.preload="auto";
+    voiceClipBytes(ids[i]).then(function(ab){
+      if(token!==speakToken||clipAudio!==a)return;
+      a.src=URL.createObjectURL(new Blob([ab],{type:"audio/mpeg"}));
+      var p2=a.play();if(p2&&p2.catch)p2.catch(function(){step(false);});
+    }).catch(function(){step(false);});
+    if(rate&&rate<1){try{a.playbackRate=rate;}catch(e){}}
+    var settled=false,safety=null;
+    function step(ok){
+      if(settled)return;settled=true;clearTimeout(safety);
+      if(clipAudio===a)clipAudio=null;
+      if(token!==speakToken)return;
+      if(!ok){done(false);return;}
+      i++;setTimeout(next,VOICE_GAP*1000);
+    }
+    safety=setTimeout(function(){step(true);},6000);
+    a.onloadedmetadata=function(){
+      if(a.duration&&isFinite(a.duration)){
+        clearTimeout(safety);
+        safety=setTimeout(function(){step(true);},a.duration*1000+2500);
+      }
+    };
+    a.onended=function(){step(true);};
+    a.onerror=function(){step(false);};
+  }
+  next();
+}
+function playVoiceSeq(seq,text,rate,token,finish){
+  var playedAny=false;
+  function next(i){
+    if(token!==speakToken)return;
+    if(i>=seq.length){finish();return;}
+    var item=seq[i];
+    if(typeof item!=="string"){
+      playedAny=true;
+      ttsSpeak(item.tts,rate,token,function(){next(i+1);});
+      return;
+    }
+    var run=[];
+    while(i<seq.length&&typeof seq[i]==="string"){run.push(seq[i]);i++;}
+    playClipRun(run,rate,token,function(ok){
+      if(token!==speakToken)return;
+      if(ok){playedAny=true;next(i);return;}
+      /* Clips could not play: read the whole text with the device
+         voice when nothing was heard yet; never repeat a part the
+         kid already heard. */
+      if(!playedAny)ttsSpeak(text,rate,token,finish);
+      else finish();
+    });
+  }
+  next(0);
+}
 function speak(text,rate,onDone,isSeqStep){
-  /* onDone (optional) fires once the words have finished being read aloud —
-     the Say step uses it to switch the mic on only after the prompt ends,
-     so the mic never hears the app's own voice.
-     Any ordinary speak() cancels a running letter-by-letter spelling
+  /* onDone (optional) fires exactly once when the words finish — the Say
+     step uses it to switch the mic on only after the prompt ends, so the
+     mic never hears the app's own voice. Recorded atomic sequence when
+     the text resolves in compositions.json, device voice otherwise.
+     Any ordinary call cancels a running letter-by-letter spelling
      sequence; the sequence's own steps pass isSeqStep so they don't. */
   if(!isSeqStep)spellSpeakSeq++;
   var done=false;
@@ -1789,16 +2148,36 @@ function speak(text,rate,onDone,isSeqStep){
     if(done)return;done=true;
     if(onDone)onDone();
   }
-  if(!("speechSynthesis" in window)||!text){
+  if(!text){
     if(onDone)setTimeout(finish,400);
     return;
   }
-  if(!voice)loadVoice();
   var token=++speakToken;
+  stopVoiceSeq();
   try{
     speechSynthesis.cancel();
     if(speechSynthesis.paused)speechSynthesis.resume();
   }catch(e){}
+  if(!voiceCanFetch()){ttsSpeak(text,rate,token,finish);return;}
+  var settled=false;
+  function go(seq){
+    if(settled||token!==speakToken)return;
+    settled=true;
+    if(seq&&seq.length)playVoiceSeq(seq,text,rate,token,finish);
+    else ttsSpeak(text,rate,token,finish);
+  }
+  loadVoiceMap().then(function(){go(resolveVoiceSeq(text,0));});
+  /* A slow compositions fetch must not leave the kid in silence. */
+  setTimeout(function(){
+    go(voiceMap?resolveVoiceSeq(text,0):null);
+  },4000);
+}
+function ttsSpeak(text,rate,token,finish){
+  if(!("speechSynthesis" in window)){
+    setTimeout(function(){if(token===speakToken)finish();},400);
+    return;
+  }
+  if(!voice)loadVoice();
   /* Speaking in the same tick as cancel() drops or clips speech on Android
      Chrome; a short pause lets the queue clear first. */
   setTimeout(function(){
@@ -1816,12 +2195,24 @@ function speak(text,rate,onDone,isSeqStep){
       speechSynthesis.speak(u);
       /* Some Android voices never fire onend. Fall back after a generous
          estimate of the reading time so the mic still turns on by itself. */
-      if(onDone)setTimeout(function(){if(token===speakToken)finish();},
+      setTimeout(function(){if(token===speakToken)finish();},
         1200+text.length*120/(rate||ageCfg().rate));
     }catch(e){finish();}
   },70);
 }
-function stopSpeak(){speakToken++;spellSpeakSeq++;try{speechSynthesis.cancel();}catch(e){}}
+function stopSpeak(){speakToken++;spellSpeakSeq++;stopVoiceSeq();try{speechSynthesis.cancel();}catch(e){}}
+/* Lazy-load the compositions map after first paint, and unlock/warm
+   the recorded voice on the first tap so lesson prompts start at once.
+   Both guarded so the node QA harness never fetches or opens audio. */
+if(typeof window!=="undefined"&&window.addEventListener)
+  window.addEventListener("load",function(){setTimeout(loadVoiceMap,600);});
+if(typeof document!=="undefined"&&document.addEventListener)
+  document.addEventListener("pointerdown",function(){
+    loadVoiceMap();
+    var c=voiceCtx();
+    if(c&&c.state==="suspended"){try{c.resume();}catch(e){}}
+    warmVoiceIds(VOICE_WARM);
+  },{once:true});
 /* sound fx */
 var actx=null;
 function beep(freq,dur,type,vol,delay){
@@ -2043,12 +2434,12 @@ var LEVELS=[
    button starts suggesting — every lesson stays open, nothing is
    marked done, no stars, no mastery recorded. */
 var PLACEMENT=[
- {id:"red",prompt:"Touch red!"},
- {id:"numbers:three",prompt:"Touch number three!"},
- {id:"animals:cat",prompt:"Touch the cat!"},
- {id:"food:apple",prompt:"Touch the apple!"},
+ {id:"red",prompt:"Tap red!"},
+ {id:"numbers:three",prompt:"Tap number three!"},
+ {id:"animals:cat",prompt:"Tap the cat!"},
+ {id:"food:apple",prompt:"Tap the apple!"},
  {id:"actions:run",prompt:"Who can run?"},
- {id:"mythings:book",prompt:"Touch the book!"}
+ {id:"mythings:book",prompt:"Tap the book!"}
 ];
 function placementStartFor(score,level){
   if(level==="none"||!level)return "letters-ah";
@@ -2317,7 +2708,7 @@ function renderSyllabus(){
    '<div class="card" style="margin-bottom:8px"><b class="fred" style="font-size:19px">Every lesson works like this</b>'+
    '<div class="how">'+
    '<div><span class="ic">\u{1F442}</span><b>1 · Hear</b><span>Tap pictures, hear clear English. Speaker button repeats anytime.</span></div>'+
-   '<div><span class="ic">\u{1F446}</span><b>2 · Point</b><span>“Touch the cat!” Big targets, gentle hints — never stuck.</span></div>'+
+   '<div><span class="ic">\u{1F446}</span><b>2 · Point</b><span>“Tap the cat!” Big targets, gentle hints — never stuck.</span></div>'+
    '<div><span class="ic">\u{1F5E3}\u{FE0F}</span><b>3 · Say</b><span>Repeat out loud, earn stars. Mic is optional, skip is always there.</span></div>'+
    '<div><span class="ic">\u{1F388}</span><b>4 · Game</b><span>Pop, feed, match, sort — the same words, now as play.</span></div>'+
    '<div><span class="ic">\u{1F4D6}</span><b>5 · Read &amp; write</b><span>Letters are woven into the Level 1 path — hear each letter, trace it with a finger, point to it. Age 7+: see &amp; hear the word, copy its spelling, then spell short words from memory (Level 1: 4 letters or fewer; Level 2: up to 5; Level 3: up to 6; Level 4: up to 7; Level 5: up to 8; Level 6: up to 9; Level 7: up to 10). Long words are read-only for now. Later sentences &amp; stories.</span></div>'+
@@ -2490,9 +2881,9 @@ function wrongAttempt(target,el,revealSelector,revealText){
     lesson.questions++;
     var r=document.querySelector(revealSelector);
     if(r){r.classList.remove("dim");r.classList.add("reveal","reveal-ready");
-      r.setAttribute("aria-label",target.word+" — the right answer. Touch it to continue");}
-    setFeedback(revealText+" Touch it! \u{1F446}",false);
-    speak(revealText+" Touch it!");
+      r.setAttribute("aria-label",target.word+" — the right answer. Tap it to continue");}
+    setFeedback(revealText+" Tap it! \u{1F446}",false);
+    speak(revealText+" Tap it!");
     var fb=$("#feedback");
     if(fb&&!$("#nextWrap")){var d=document.createElement("div");d.id="nextWrap";d.innerHTML=nextBtn();fb.after(d);}
   }else{
@@ -2751,14 +3142,14 @@ function renderRead(s,phase){
   var readList=choicesFor(t);
   lessonShell(
    '<div class="phase-tag">\u{1F31F} Your turn</div>'+
-   '<div class="prompt">Read the word. '+(LESSON_BY_ID[t.lessonId].readPrompt||"Touch the picture!")+'</div>'+
+   '<div class="prompt">Read the word. '+(LESSON_BY_ID[t.lessonId].readPrompt||"Tap the picture!")+'</div>'+
    '<div class="read-word">'+esc(displayWord(t))+'</div>'+speakerBtn()+
    '<div class="choices n'+readList.length+'">'+readList.map(function(w){
      return '<button class="choice" data-act="answer" data-id="'+w.id+'" aria-label="'+esc(displayWord(w))+'">'+visualHTML(w)+'</button>';
    }).join("")+'</div>'+feedbackHTML()+
    '<div class="stage-actions"><button class="btn btn-ghost" data-act="hint">\u{1F4A1} Hint</button>'+
    '<button class="btn btn-ghost" data-act="skip">Skip →</button></div>');
-  lesson.promptText="Read the word. "+(LESSON_BY_ID[t.lessonId].readPrompt||"Touch the picture!");
+  lesson.promptText="Read the word. "+(LESSON_BY_ID[t.lessonId].readPrompt||"Tap the picture!");
   lesson.correctSelector='.choice[data-id="'+t.id+'"]';
   armHint(lesson.correctSelector);
   later(function(){speak(lesson.promptText);},300);
@@ -2776,6 +3167,9 @@ function spellingText(word){return word+". "+word.split("").join(", ")+". "+word
    again cancels/restarts the sequence cleanly. */
 function speakSpelling(word,onComplete){
   var seq=++spellSpeakSeq,letters=word.split("");
+  /* Preload word + letter clips so highlights stay in sync. */
+  warmVoiceText(word);
+  warmVoiceIds(letters.map(function(ch){return ch.toLowerCase();}));
   function alive(){return seq===spellSpeakSeq;}
   function pause(ms,next){setTimeout(function(){if(alive())next();},ms);}
   function litEls(){return document.querySelectorAll("#teachSlots .slot,#slots .slot,.model-letter");}
@@ -2905,8 +3299,8 @@ function spellRefresh(){
         });
         spellRefreshPaintOnly();
         var slotsBox=$("#slots");if(slotsBox)slotsBox.classList.add("reveal-ready");
-        setFeedback("It is "+t.word.toUpperCase()+" — touch it! \u{1F446}",false);
-        speak("It is spelled "+t.word.split("").join(", ")+". Touch it!");
+        setFeedback("It is "+t.word.toUpperCase()+" — tap it! \u{1F446}",false);
+        speak("It is spelled "+t.word.split("").join(", ")+". Tap it!");
         var fb=$("#feedback");if(fb&&!$("#nextWrap")){var d=document.createElement("div");d.id="nextWrap";d.innerHTML=nextBtn();fb.after(d);}
       }else{
         setFeedback("Almost! Try again \u{1F4AA}",false);speak("Try again!");
@@ -3163,7 +3557,7 @@ function renderLetterPoint(s){
   var pool=shuffle(lesson.def.letters.filter(function(L){return L.id!==t.id;}));
   var list=shuffle([t].concat(pool.slice(0,cfg.choices-1)));
   lessonShell(
-   '<div class="prompt">Touch letter <span class="w">'+t.letter+'</span>!</div>'+
+   '<div class="prompt">Tap letter <span class="w">'+t.letter+'</span>!</div>'+
    '<p class="sub">'+t.letter+' says “'+t.sound+'”. Listen and tap the right letter.</p>'+speakerBtn()+
    '<div class="choices n'+list.length+'">'+list.map(function(L){
      return '<button class="choice letter-choice" data-act="letter-answer" data-id="'+L.id+'" aria-label="Letter '+L.letter+'">'+
@@ -3172,7 +3566,7 @@ function renderLetterPoint(s){
    }).join("")+'</div>'+feedbackHTML()+
    '<div class="stage-actions"><button class="btn btn-ghost" data-act="hint">\u{1F4A1} Hint</button>'+
    '<button class="btn btn-ghost" data-act="skip">Skip →</button></div>');
-  lesson.promptText=t.letter+" says "+t.sound+". Touch it!";
+  lesson.promptText=t.letter+" says "+t.sound+". Tap it!";
   lesson.correctSelector='.choice[data-id="'+t.id+'"]';
   setTimeout(function(){speak(lesson.promptText);},300);
   armHint(lesson.correctSelector);
@@ -3199,9 +3593,9 @@ function letterWrong(el){
     lesson.questions++;
     var r=document.querySelector(lesson.correctSelector);
     if(r){r.classList.remove("dim");r.classList.add("reveal","reveal-ready");
-      r.setAttribute("aria-label","Letter "+t.letter+" — the right answer. Touch it to continue");}
-    setFeedback("This is letter "+t.letter+". Touch it! \u{1F446}",false);
-    speak(t.letter+" says "+t.sound+". Touch it!");
+      r.setAttribute("aria-label","Letter "+t.letter+" — the right answer. Tap it to continue");}
+    setFeedback("This is letter "+t.letter+". Tap it! \u{1F446}",false);
+    speak(t.letter+" says "+t.sound+". Tap it!");
     var fb=$("#feedback");
     if(fb&&!$("#nextWrap")){var d=document.createElement("div");d.id="nextWrap";d.innerHTML=nextBtn();fb.after(d);}
   }else{
@@ -3334,7 +3728,7 @@ function gameLater(fn,ms){var t=setTimeout(fn,ms);if(game)game.timers.push(t);re
 function gameDesc(id){
   var cfg=ageCfg();
   if(id==="memory")return cfg.labels?"Match each picture to its word.":"Match two of the same picture.";
-  if(id==="balloon")return "Listen, then pop the right balloon. "+cfg.gameChoices+" balloons.";
+  if(id==="balloon")return "Listen, then tap the right balloon. "+cfg.gameChoices+" balloons.";
   if(id==="catch")return "Pictures are falling — tap the right one to catch it in the basket!";
   return "Where does it go? Sort each picture into its group.";
 }
@@ -3453,9 +3847,9 @@ function gameWrong(target,el,revealSelector,revealText){
       if(item){item.y=36;r.style.transform="translate(-50%,36px)";}
     }
     if(r){r.classList.remove("dim");r.classList.add("reveal","reveal-ready");
-      r.setAttribute("aria-label",displayWord(target)+" — the right answer. Touch it to continue");}
-    setFeedback(revealText+" Touch it! 👆",false);
-    speak(revealText+" Touch it!");
+      r.setAttribute("aria-label",displayWord(target)+" — the right answer. Tap it to continue");}
+    setFeedback(revealText+" Tap it! 👆",false);
+    speak(revealText+" Tap it!");
     var fb=$("#feedback");
     if(fb&&!$("#gameNextWrap")){
       var d=document.createElement("div");d.id="gameNextWrap";
@@ -3572,7 +3966,7 @@ function renderBalloonGame(){
   game.correctSelector='.balloon[data-id="'+t.id+'"]';
   gameShell(
    '<div class="prompt">'+gamePromptFor(t,true)+' 🎈</div>'+
-   '<p class="sub">Listen and pop the right balloon!</p>'+gameSpeaker()+
+   '<p class="sub">Listen and tap the right balloon!</p>'+gameSpeaker()+
    '<div class="balloon-grid n'+words.length+'">'+words.map(function(w){
      return '<button class="balloon" data-act="game-pop" data-id="'+w.id+'" aria-label="'+esc(displayWord(w))+' picture">'+
        balloonHTML(w)+(cfg.labels?'<b>'+esc(displayWord(w))+'</b>':'')+'</button>';
@@ -3584,14 +3978,14 @@ function renderCatchGame(){
   var t=game.targets[game.idx],cfg=ageCfg();
   var count=store.age==="10-12"?4:3;
   var words=gameChoicesFor(t,count);
-  game.promptText=gamePromptFor(t).replace(/Pop/g,"Catch");
+  game.promptText=gamePromptFor(t).replace(/Tap/g,"Catch");
   game.correctSelector='.catch-item[data-id="'+t.id+'"]';
   game.falls=0;
   game.catchItems=words.map(function(w,i){
     return {id:w.id,y:-24-i*72,factor:.9+Math.random()*.25};
   });
   gameShell(
-   '<div class="prompt">'+gamePromptFor(t,true).replace(/Pop/g,"Catch")+' 🧺</div>'+
+   '<div class="prompt">'+gamePromptFor(t,true).replace(/Tap/g,"Catch")+' 🧺</div>'+
    '<p class="sub">Tap the falling picture to catch it in the basket.</p>'+gameSpeaker()+
    '<div class="catch-arena" id="catchArena">'+words.map(function(w,i){
      var left=Math.round((i+.5)*100/words.length);
@@ -3692,7 +4086,7 @@ function renderGameFinish(){
 /* ================= drawer / parent ================= */
 function voicePickerHTML(){
   if(!("speechSynthesis" in window))
-    return '<div class="voice-box"><b>🔊 Voice</b><small>This browser has no text-to-speech. Try Chrome or Safari for sound.</small></div>';
+    return '<div class="voice-box"><b>🔊 Voice</b><small>Recorded words will play, but this browser has no text-to-speech for the rest. Try Chrome or Safari for full sound.</small></div>';
   if(!englishVoices.length)
     return '<div class="voice-box"><b>🔊 Voice</b><small>No English voice found on this device yet — tap Test, or install one: Android Settings → Accessibility → Text-to-speech → install English (US) voice data. Then reopen the app.</small>'+
       '<button class="btn btn-blue" data-act="voice-test">▶ Test voice</button></div>';
@@ -3701,7 +4095,7 @@ function voicePickerHTML(){
       (i===0?"★ ":"")+esc(v.name)+' ('+esc(v.lang)+')</option>';
   }).join("");
   return '<div class="voice-box"><b>🔊 English voice</b>'+
-    '<small>★ is the most natural voice we found on this device. Pick another if you like it better — your choice is saved.</small>'+
+    '<small>Most words play in our recorded voice. This device voice reads the rest — ★ is the most natural we found; pick another if you like it better. Your choice is saved.</small>'+
     '<select id="voiceSelect" aria-label="English voice">'+opts+'</select>'+
     '<button class="btn btn-blue" data-act="voice-test">▶ Test voice</button></div>';
 }

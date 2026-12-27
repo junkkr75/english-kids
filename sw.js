@@ -1,6 +1,11 @@
-const CACHE='english-kids-pwa-v2';
-const SHELL=['/','/index.html','/manifest.webmanifest','/analytics.js','/images.js','/icon.svg','/og-image.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+const CACHE='english-kids-pwa-v3';
+const SHELL=['/','/index.html','/manifest.webmanifest','/analytics.js','/images.js','/voice-index.js','/compositions.json','/icon.svg','/og-image.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
+  await c.addAll(SHELL);
+  /* Voice pack is big (6.3MB): cache best-effort so a failed pack
+     fetch never blocks the app-shell update. */
+  try{await c.add('/voice-pack.mp3')}catch(err){}
+}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  const r=e.request; if(r.method!=='GET')return;
